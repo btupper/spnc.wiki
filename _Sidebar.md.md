@@ -1,2 +1,2 @@
-[[Home]]
-[[Local-vs-OpenDAP]]
+* [[Home]]
+* [[Local-vs-OpenDAP]]
