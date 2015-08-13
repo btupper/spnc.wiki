@@ -31,7 +31,7 @@ Note that we have a host of times to choose from (3963 different times!)
 mytimes <- seq(from = as.POSIXct("2005-08-013 10:00:00", tz = "UTC"), 
    to = as.POSIXct("2012-08-013 10:00:00", tz = "UTC"), 
    by = 'year')
-R <- MUR$get_raster(layer = mytimes)
+R <- MUR$get_raster(what = "analysed_sst", layer = mytimes)
 spplot(R)
 ```
 ![MUR Different Times](images/mursst-multiple-layers.png)
