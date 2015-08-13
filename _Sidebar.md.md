@@ -1,3 +1,3 @@
 * [[Home]]
 * [[Local-vs-OpenDAP]]
-* [[NCML]]
+* [[MUR-and-NCML]]
