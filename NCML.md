@@ -1,6 +1,6 @@
-[NCML](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/ncml/) leverages [THREDDS](http://www.unidata.ucar.edu/software/thredds/current/tds/) ability to transparently connect a user to a database as if working through a NetCDF file.  Deep down an NCML is just an XML file that the NetCDF-4 library navigates.
+[NCML](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/ncml/) leverages [THREDDS](http://www.unidata.ucar.edu/software/thredds/current/tds/) ability to transparently connect a user to a database as if working through a NetCDF file.  Deep down an NCML is just an XML file listing the available data that the NetCDF-4 library navigates.
 
-Our only experience with NCML is from [NASA's JPL PO.DAAC server](https://podaac.jpl.nasa.gov/).  We can get access to a suite of satellite data sampled at different times.
+Our only experience with NCML is from [NASA JPL PO.DAAC server](https://podaac.jpl.nasa.gov/).  We can get access to a suite of satellite data sampled at different times.
 
 ```R
 library(raster)
@@ -24,4 +24,15 @@ Reference Class: "MURSSTRefClass"
 ```
 
 Note that we have a host of times to choose from (3963 different times!)
+
+```R
+# a sequence of dates separated by a year - note I chose 10AM so I'll not get into
+# edge effects
+mytimes <- seq(from = as.POSIXct("2005-08-013 10:00:00", tz = "UTC"), 
+   to = as.POSIXct("2012-08-013 10:00:00", tz = "UTC"), 
+   by = 'year')
+R <- MUR$get_raster(layer = mytimes)
+spplot(R)
+```
+![MUR Different Times](images/mursst-multiple-layers.png)
 
